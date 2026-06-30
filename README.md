@@ -1,59 +1,81 @@
-# InterviewQuestionTracker
+# Interview Question Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.14.
+A modern **Angular 21** portfolio application for tracking interview preparation questions. Questions are stored in **Supabase** (PostgreSQL). Built with Standalone Components, Angular Signals, Lazy Loading, and Tailwind CSS.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Dashboard** — stats and progress overview
+- **Topics** — per-subject completion percentages
+- **Questions** — searchable, filterable list (read from Supabase)
+- **Question Details** — view full info and update **status** (saved to Supabase)
+- No add/edit UI — manage questions in Supabase Table Editor or SQL
 
-```bash
-ng serve
+## Supabase Setup
+
+### 1. Create a Supabase project
+
+Go to [supabase.com](https://supabase.com) and create a new project.
+
+### 2. Run the database schema
+
+In Supabase Dashboard → **SQL Editor**, paste and run the contents of:
+
+```
+supabase/schema.sql
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+This creates the `questions` table, RLS policies, and sample seed data.
 
-## Code scaffolding
+### 3. Configure environment
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Edit `src/environments/environment.ts`:
 
-```bash
-ng generate component component-name
+```typescript
+export const environment = {
+  production: false,
+  supabaseUrl: 'https://YOUR_PROJECT.supabase.co',
+  supabaseAnonKey: 'YOUR_ANON_KEY',
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Find your URL and anon key under **Project Settings → API**.
+
+### 4. Manage questions
+
+Add or edit questions in **Supabase → Table Editor → questions**, or via SQL `INSERT`/`UPDATE` statements.
+
+## Getting Started
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+Open [http://localhost:4200](http://localhost:4200).
 
-To build the project run:
+## Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Tech Stack
 
-## Running unit tests
+| Concept | Implementation |
+|---------|----------------|
+| Supabase | PostgreSQL database + REST API |
+| Angular Signals | Reactive state in `QuestionService` |
+| Lazy Routes | Dashboard, Topics, Questions, Details |
+| Standalone Components | No NgModules |
+| Tailwind CSS v4 | Responsive dashboard UI |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project Structure
 
-```bash
-ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+src/app/
+├── core/           # Models, Supabase & question services
+├── shared/         # Reusable UI, pipes, layout
+├── features/       # Lazy-loaded pages
+supabase/
+└── schema.sql      # Database table + seed data
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
